@@ -142,9 +142,9 @@ See [.github/workflows/update-blocklist.yml](.github/workflows/update-blocklist.
 
 ## Need More Email Features?
 
-This package provides offline disposable email detection, but if you need additional email-related features, check out [**Requiems API**](https://requiems.xyz):
+This package provides offline disposable email detection, but if you need additional email-related features, check out [**Requiems API**](https://requiemsapi.com):
 
-🔗 **[requiems.xyz](https://requiems.xyz)** | 📚 **[Email API Documentation](https://requiems.xyz/docs/email)**
+🔗 **[requiemsapi.com](https://requiemsapi.com)** | 📚 **[Email API Documentation](https://requiemsapi.com/en/apis/email-validate)**
 
 Requiems provides a comprehensive suite of email-related API services including:
 
