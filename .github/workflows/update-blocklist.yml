@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   update-blocklist:
@@ -40,7 +41,7 @@ jobs:
 
       - name: Download latest blocklist
         run: |
-          curl -s https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf -o disposable_email_blocklist.conf
+          curl -fsSL https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf -o disposable_email_blocklist.conf
 
       - name: Check for changes
         id: check_changes
@@ -86,6 +87,19 @@ jobs:
           labels: |
             automated
             dependencies
+
+      # GitHub holds pull_request runs from PRs opened with GITHUB_TOKEN until someone
+      # approves them, so the required CI check never reports. Dispatched runs are
+      # not held, so start CI here and let auto-merge wait for it.
+      - name: Run CI and enable auto-merge
+        if: steps.create_pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.create_pr.outputs.pull-request-number }}
+          BRANCH: update-blocklist-${{ github.run_id }}
+        run: |
+          gh workflow run ci.yml --ref "$BRANCH"
+          gh pr merge "$PR" --auto --squash
 
       - name: Explain required repo setting for PR creation
         if: steps.check_changes.outputs.has_changes == 'true' && steps.create_pr.outcome == 'failure'
